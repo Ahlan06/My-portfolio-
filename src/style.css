@@ -778,30 +778,24 @@ button:focus {
   line-height: 1.6 !important;
 }
 
-.quote-card-view {
-  border: none !important;
-  color: white !important;
-  background-color: transparent !important;
-  padding: 20px !important;
+.bio-text {
+  margin-top: 1.5rem;
+  max-width: 65ch;
+  text-align: left;
+  color: #e2dcea;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.75;
 }
 
-@media (max-width: 767px) {
-  .quote-card-view {
-    padding: 15px !important;
-  }
+a.opcore-link {
+  color: #e0b2ff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
-.about-activity {
-  list-style: none !important;
-  text-align: left !important;
-  padding-left: 1px !important;
-}
-
-@media (max-width: 767px) {
-  .about-activity {
-    font-size: 0.95em !important;
-    margin-bottom: 8px !important;
-  }
+a.opcore-link:hover, a.opcore-link:focus-visible {
+  color: white;
 }
 
 @media (max-width: 767px) {

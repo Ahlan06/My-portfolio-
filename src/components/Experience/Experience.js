@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Container, Row, Col, Card } from "react-bootstrap";
+import OpCoreLink, { opCoreUrl } from "../OpCoreLink";
 import Particle from "../Particle";
 
 function Experience() {
@@ -11,6 +12,7 @@ function Experience() {
       id: 2,
       title: "Technicien support informatique",
       company: "OpCore",
+      website: opCoreUrl,
       period: "Depuis septembre 2026",
       type: "Alternance en L3",
       description: [
@@ -79,7 +81,7 @@ function Experience() {
           <h1 className="project-heading">
             Mes <strong className="purple">expériences</strong> professionnelles
           </h1>
-          <p>Du dépannage réseau chez IRT Ingénierie au déploiement automatisé de Mac chez OpCore.</p>
+          <p>Du dépannage réseau chez IRT Ingénierie au déploiement automatisé de Mac chez <OpCoreLink />.</p>
         </header>
 
         <div className="experience-timeline" style={{ marginTop: "50px" }}>
@@ -317,7 +319,7 @@ function Experience() {
         </div>
       </Container>
 
-      <style jsx>{`
+      <style>{`
         @keyframes fadeInDown {
           from {
             opacity: 0;

@@ -3,6 +3,7 @@ import { Container } from "react-bootstrap";
 import { AiFillGithub } from "react-icons/ai";
 import { FaLinkedinIn } from "react-icons/fa";
 import { FiArrowUpRight } from "react-icons/fi";
+import OpCoreLink from "../OpCoreLink";
 import RetroComputer from "./RetroComputer";
 
 function Home2() {
@@ -16,7 +17,7 @@ function Home2() {
         <div className="intro-story">
           <p>
             Je suis en <strong>L3 informatique au CNAM, sur le campus Montsouris</strong>,
-            en alternance chez <strong>OpCore</strong>. J’y accompagne les utilisateurs
+            en alternance chez <OpCoreLink />. J’y accompagne les utilisateurs
             et je travaille sur le déploiement des Mac via des solutions telles que Jamf.
           </p>
           <p className="intro-question">

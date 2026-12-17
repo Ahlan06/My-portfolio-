@@ -3,6 +3,8 @@ import { MemoryRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Home from "./components/Home/Home";
 import Projects from "./components/Projects/Projects";
+import AboutCard from "./components/About/AboutCard";
+import Experience from "./components/Experience/Experience";
 import Footer from "./components/Footer";
 
 jest.mock("./components/Particle", () => () => null);
@@ -41,4 +43,30 @@ test("l’accueil mène à la présentation et aux quatre projets", () => {
   expect(screen.getByText("Projets", { selector: "a" })).toHaveAttribute("aria-current", "page");
   expect(screen.getAllByRole("article")).toHaveLength(4);
   expect(footer.getByLabelText("LinkedIn")).toBeInTheDocument();
+});
+
+test("chaque mention d’OpCore ouvre le site officiel", () => {
+  const observer = window.IntersectionObserver;
+  window.IntersectionObserver = class {
+    observe() {}
+    disconnect() {}
+  };
+  try {
+    const { container } = render(
+      <MemoryRouter>
+        <Home />
+        <AboutCard />
+        <Experience />
+      </MemoryRouter>
+    );
+    const links = screen.getAllByRole("link", { name: "OpCore" });
+    expect(links).toHaveLength(4);
+    expect(container.textContent.match(/OpCore/g)).toHaveLength(links.length);
+    for (const link of links) {
+      expect(link).toHaveAttribute("href", "https://www.opcore.com/");
+      expect(link).toHaveAttribute("target", "_blank");
+    }
+  } finally {
+    window.IntersectionObserver = observer;
+  }
 });
