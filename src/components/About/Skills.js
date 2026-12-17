@@ -1,61 +1,23 @@
-import React, { useEffect } from "react";
+import React from "react";
+
+const skills = [
+  ["Déploiement automatisé", "Configuration de Mac avec Jamf Pro en entreprise et création d’une image d’installation Linux avec Archiso pour MyaSec OS."],
+  ["Systèmes et réseaux", "Administration Linux et Windows, configuration de Microsoft Azure et diagnostic de pannes réseau."],
+  ["Développement et supervision", "Collecte de données système en Python et journalisation des processus avec Nexora."],
+  ["Notions de SecOps", "Revue des comptes, vérification des droits d’accès, analyse des journaux et suivi des correctifs de sécurité."],
+];
 
 function Skills() {
-  useEffect(() => {
-    // Animate progress bars on mount
-    const fills = document.querySelectorAll(".skill-progress-fill");
-    fills.forEach((fill) => {
-      const parent = fill.closest(".skills-item");
-      if (!parent) return;
-      const data = parent.querySelector("data");
-      const value = data ? Number(data.getAttribute("value")) : 0;
-      // small timeout for nicer effect
-      setTimeout(() => {
-        fill.style.width = `${value}%`;
-      }, 200);
-    });
-  }, []);
-
   return (
-    <section className="skill" style={{ marginTop: "40px" }}>
-      <h3 className="h3 skills-title">Mes compétences globales</h3>
+    <section className="skill">
+      <h2 className="skills-title">Compétences en pratique</h2>
       <ul className="skills-list content-card">
-        <li className="skills-item">
-          <div className="title-wrapper">
-            <h5 className="h5">Support technique Réseau & Sécurité</h5>
-            <data value="85">85%</data>
-          </div>
-          <div className="skill-progress-bg">
-            <div className="skill-progress-fill" style={{ width: 0 }}></div>
-          </div>
-        </li>
-        <li className="skills-item">
-          <div className="title-wrapper">
-            <h5 className="h5">Concéption d'outils et Développement web  </h5>
-            <data value="75">75%</data>
-          </div>
-          <div className="skill-progress-bg">
-            <div className="skill-progress-fill" style={{ width: 0 }}></div>
-          </div>
-        </li>
-        <li className="skills-item">
-          <div className="title-wrapper">
-            <h5 className="h5">Administration Système (Linux/MacOS/Windows)</h5>
-            <data value="70">70%</data>
-          </div>
-          <div className="skill-progress-bg">
-            <div className="skill-progress-fill" style={{ width: 0 }}></div>
-          </div>
-        </li>
-        <li className="skills-item">
-          <div className="title-wrapper">
-            <h5 className="h5">Analyse de Vulnérabilités (Injection SQL, XSS, etc.)</h5>
-            <data value="60">60%</data>
-          </div>
-          <div className="skill-progress-bg">
-            <div className="skill-progress-fill" style={{ width: 0 }}></div>
-          </div>
-        </li>
+        {skills.map(([title, description]) => (
+          <li className="skills-item" key={title}>
+            <h3 className="h5 purple">{title}</h3>
+            <p>{description}</p>
+          </li>
+        ))}
       </ul>
     </section>
   );

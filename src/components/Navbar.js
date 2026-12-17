@@ -1,118 +1,40 @@
 import React, { useState } from "react";
-import Navbar from "react-bootstrap/Navbar";
-import Nav from "react-bootstrap/Nav";
-import Container from "react-bootstrap/Container";
-import Button from "react-bootstrap/Button";
-import { Link } from "react-router-dom";
-import { CgGitFork } from "react-icons/cg";
-import {
-  AiFillStar,
-  AiOutlineHome,
-  AiOutlineFundProjectionScreen,
-  AiOutlineUser,
-} from "react-icons/ai";
-import { MdWork } from "react-icons/md";
+import { Navbar, Nav, Container } from "react-bootstrap";
+import { Link, NavLink } from "react-router-dom";
+import { FiTerminal, FiGithub, FiHome, FiUser, FiFolder, FiBriefcase, FiFileText } from "react-icons/fi";
 
-import { CgFileDocument } from "react-icons/cg";
+const pages = [
+  ["/", "Accueil", FiHome],
+  ["/about", "À propos", FiUser],
+  ["/project", "Projets", FiFolder],
+  ["/experience", "Expériences", FiBriefcase],
+  ["/resume", "CV", FiFileText],
+];
 
 function NavBar() {
-  const [expand, updateExpanded] = useState(false);
-  const [navColour, updateNavbar] = useState(false);
-
-  function scrollHandler() {
-    if (window.scrollY >= 20) {
-      updateNavbar(true);
-    } else {
-      updateNavbar(false);
-    }
-  }
-
-  window.addEventListener("scroll", scrollHandler);
+  const [expanded, setExpanded] = useState(false);
+  const close = () => setExpanded(false);
 
   return (
-    <Navbar
-      expanded={expand}
-      fixed="top"
-      expand="md"
-      className={navColour ? "sticky" : "navbar"}
-    >
+    <Navbar expanded={expanded} onToggle={setExpanded} fixed="top" expand="lg" className="site-nav">
       <Container>
-        <Navbar.Brand href="/" className="d-flex">
-          <span className="logo-text">Ahlan Mira</span>
+        <Navbar.Brand as={Link} to="/" onClick={close}>
+          <FiTerminal aria-hidden="true" /> Ahlan Mira
         </Navbar.Brand>
-        <Navbar.Toggle
-          aria-controls="responsive-navbar-nav"
-          onClick={() => {
-            updateExpanded(expand ? false : "expanded");
-          }}
-        >
-          <span></span>
-          <span></span>
-          <span></span>
+        <Navbar.Toggle aria-controls="site-menu" label="Menu de navigation">
+          <span /><span /><span />
         </Navbar.Toggle>
-        <Navbar.Collapse id="responsive-navbar-nav">
-          <Nav className="ms-auto" defaultActiveKey="#home">
-            <Nav.Item>
-              <Nav.Link as={Link} to="/" onClick={() => updateExpanded(false)}>
-                <AiOutlineHome style={{ marginBottom: "2px" }} /> Accueil
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/about"
-                onClick={() => updateExpanded(false)}
-              >
-                <AiOutlineUser style={{ marginBottom: "2px" }} /> À propos
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/project"
-                onClick={() => updateExpanded(false)}
-              >
-                <AiOutlineFundProjectionScreen
-                  style={{ marginBottom: "2px" }}
-                />{" "}
-                Projets
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/experience"
-                onClick={() => updateExpanded(false)}
-              >
-                <MdWork style={{ marginBottom: "2px" }} /> Expériences
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/resume"
-                onClick={() => updateExpanded(false)}
-              >
-                <CgFileDocument style={{ marginBottom: "2px" }} /> CV
-              </Nav.Link>
-            </Nav.Item>
-
-           
-
-            <Nav.Item className="fork-btn">
-              <Button
-                href="https://github.com/Ahlan06/"
-                target="_blank"
-                className="fork-btn-inner"
-              >
-                <CgGitFork style={{ fontSize: "1.2em" }} />{" "}
-                <AiFillStar style={{ fontSize: "1.1em" }} />
-              </Button>
-            </Nav.Item>
+        <Navbar.Collapse id="site-menu">
+          <Nav className="ms-auto">
+            {pages.map(([path, label, Icon]) => (
+              <NavLink key={path} to={path} end onClick={close} className="page-link-item">
+                <Icon aria-hidden="true" /> {label}
+              </NavLink>
+            ))}
+            <a className="page-link-item nav-github" href="https://github.com/Ahlan06/"
+              target="_blank" rel="noreferrer" aria-label="GitHub" onClick={close}>
+              <FiGithub aria-hidden="true" />
+            </a>
           </Nav>
         </Navbar.Collapse>
       </Container>

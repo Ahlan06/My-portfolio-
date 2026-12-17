@@ -6,10 +6,10 @@ function Type() {
     <Typewriter
       options={{
         strings: [
-          "Etudiant en L3 informatique et réseaux",
-          "Developpeur Web, d'outils",
-          "Pentesteur reseaux",
-          "Freelancer",
+          "Systèmes Linux et réseaux",
+          "Automatisation avec Python",
+          "Supervision et journaux système",
+          "Notions de SecOps",
         ],
         autoStart: true,
         loop: true,

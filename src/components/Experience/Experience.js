@@ -8,7 +8,24 @@ function Experience() {
 
   const experiences = [
     {
+      id: 2,
+      title: "Technicien support informatique",
+      company: "OpCore",
+      period: "Depuis septembre 2026",
+      type: "Alternance en L3",
+      description: [
+        "Assistance aux utilisateurs sur site et à distance",
+        "Configuration automatique des Mac avec Apple Business Manager et Jamf Pro",
+        "Déploiement et mise à jour des applications métier",
+        "Contrôle hebdomadaire des accès et des journaux, revue mensuelle des comptes",
+        "Suivi des sauvegardes et des mises à jour de sécurité"
+      ],
+      skills: ["macOS", "Jamf Pro", "Apple Business Manager", "Gestion de parc", "SecOps"],
+      achievements: "Je travaille sur l’automatisation de la mise en service des Mac pour que les applications et les réglages nécessaires soient installés dès le premier démarrage."
+    },
+    {
       id: 1,
+      website: "https://www.irting.com/",
       title: "Technicien Réseau & Sécurité",
       company: "IRT Ingénierie",
       period: "6 mai - 28 juin 2024",
@@ -26,7 +43,7 @@ function Experience() {
         "Maintenance préventive et curative du parc informatique"
       ],
       skills: ["Administration Réseau", "Windows 11", "Microsoft Azure", "Sécurité Kaspersky", "Administration à Distance", "Support Technique", "Analyse de Panne", "Windows Server"],
-      achievements: "Résolution entre 80% à 95% des tickets support traités"
+      achievements: "J’ai résolu entre 80 % et 95 % des tickets de support qui m’ont été confiés."
     }
   ];
 
@@ -58,19 +75,13 @@ function Experience() {
     <Container fluid className="project-section">
       <Particle />
       <Container>
-        <div style={{ 
-          textAlign: "center", 
-          marginBottom: "60px",
-          animation: "fadeInDown 1s ease-out"
-        }}>
+        <header className="page-intro">
           <h1 className="project-heading">
-            Mon <strong className="purple">Expérience </strong>Professionnelle
+            Mes <strong className="purple">expériences</strong> professionnelles
           </h1>
-          <p style={{ color: "white", fontSize: "18px", marginTop: "20px" }}>
-            Découvrez mon parcours dans le domaine de l'informatique et des réseaux.
-          </p>
-        </div>
-        
+          <p>Du dépannage réseau chez IRT Ingénierie au déploiement automatisé de Mac chez OpCore.</p>
+        </header>
+
         <div className="experience-timeline" style={{ marginTop: "50px" }}>
           {experiences.map((exp, index) => (
             <Row 
@@ -121,7 +132,7 @@ function Experience() {
                     {/* Header avec badges */}
                     <Row style={{ marginBottom: "25px" }}>
                       <Col md={8}>
-                        <div style={{ display: "flex", alignItems: "center", gap: "15px", marginBottom: "10px" }}>
+                        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "15px", marginBottom: "10px" }}>
                           <h2 style={{ 
                             color: "#ffffff", 
                             fontWeight: "700",
@@ -146,7 +157,7 @@ function Experience() {
                         </div>
                         <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "center", marginBottom: "15px" }}>
                           <a 
-                            href="https://www.irting.com/" 
+                            href={exp.website}
                             target="_blank" 
                             rel="noopener noreferrer"
                             style={{ 
@@ -166,6 +177,7 @@ function Experience() {
                           >
                             {exp.company}
                           </a>
+                          {exp.location && (
                           <span style={{ 
                             color: "#a0a0a0", 
                             fontSize: "14px",
@@ -176,6 +188,7 @@ function Experience() {
                           }}>
                             {exp.location}
                           </span>
+                          )}
                           <span style={{ 
                             color: "#a0a0a0", 
                             fontSize: "14px",
@@ -185,16 +198,6 @@ function Experience() {
                             border: "1px solid rgba(199, 112, 240, 0.3)"
                           }}>
                             {exp.period}
-                          </span>
-                          <span style={{ 
-                            color: "#a0a0a0", 
-                            fontSize: "14px",
-                            background: "rgba(199, 112, 240, 0.1)",
-                            padding: "4px 8px",
-                            borderRadius: "4px",
-                            border: "1px solid rgba(199, 112, 240, 0.3)"
-                          }}>
-                            {exp.duration}
                           </span>
                         </div>
                       </Col>
@@ -210,7 +213,7 @@ function Experience() {
                           textAlign: "center",
                           backdropFilter: "blur(5px)"
                         }}>
-                          RÉCENT
+                          {exp.duration || "En cours"}
                         </div>
                       </Col>
                     </Row>
@@ -300,7 +303,7 @@ function Experience() {
                         textTransform: "uppercase",
                         letterSpacing: "0.5px"
                       }}>
-                        Réalisation Clé
+                        {exp.duration ? "Résultat" : "Projet en cours"}
                       </h4>
                       <p style={{ color: "#e0e0e0", margin: 0, fontSize: "14px", fontWeight: "400", lineHeight: "1.5" }}>
                         {exp.achievements}
